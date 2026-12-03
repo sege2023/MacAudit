@@ -6,7 +6,8 @@ import {
   resolveImport, markExported, hasUnexportedChanges, redactSerial, exportFilename, mergedBundle,
 } from '../session/model.js';
 import { listSessions, getSession, putSession, deleteSession, requestPersistence } from '../session/store.js';
-import { downloadJSON, readJSONFile, pickFile } from '../session/files.js';
+import { downloadJSON, downloadText, readJSONFile, pickFile } from '../session/files.js';
+import { reportHTML, reportJSON, reportStamp } from '../report/report.js';
 import { MANUAL_CHECKS } from '../rules/manual.js';
 import { PROFILES } from '../rules/config.js';
 import { counts } from '../rules/assess.js';
@@ -190,11 +191,32 @@ function manualRow(check, f) {
   return h('details', { class: 'finding', id: `m-${check.id}` },
     h('summary', {}, chip(f.result), h('span', { class: 'fname', text: check.name }), check.critical ? h('span', { class: 'crit', text: 'critical' }) : null),
     h('p', { class: 'help', text: check.help }),
-    check.link ? h('p', {}, h('a', { href: check.link, target: '_blank', rel: 'noopener' }, 'Open ' + new URL(check.link).host)) : null,
+    check.link ? h('p', {}, h('a', { href: check.link, target: '_blank', rel: 'noopener' }, check.link_label || 'Open ' + new URL(check.link, location.href).host)) : null,
+    check.link === './tests/' ? h('p', { class: 'small muted', text: 'Open these on the Mac being inspected (or run ./macaudit.sh --tests there), not on this device.' }) : null,
     value, notes,
     h('div', { class: 'seg' }, ['PASS', 'WARNING', 'FAIL', 'NOT_TESTED'].map((r) =>
       h('button', { class: `r-${r}${entry.result === r ? ' on' : ''}`, onclick: () => choose(r) }, r.replace('_', ' ')))),
     f.result !== 'NOT_TESTED' ? h('p', { class: 'muted small', text: f.explanation }) : null,
+  );
+}
+
+function reportCard(s) {
+  const serial = h('input', { type: 'checkbox' });
+  const evidence = h('input', { type: 'checkbox' });
+  const opts = () => ({ includeSerial: serial.checked, includeEvidence: evidence.checked });
+  return h('section', { class: 'card' },
+    h('h2', { text: 'Report' }),
+    h('p', { class: 'small muted', text: 'Built from this saved inspection only, so it works after the Mac is erased. Open the HTML file and use Print → Save as PDF for a PDF.' }),
+    h('label', { class: 'inline' }, serial, ' Include serial number and hardware UUID'),
+    h('label', { class: 'inline' }, evidence, ' Include raw command output'),
+    h('button', { class: 'primary', onclick: () => {
+      downloadText(`macaudit-report-${reportStamp()}.html`, reportHTML(s, opts()), 'text/html');
+      toast('Report downloaded.');
+    } }, 'Download HTML report'),
+    h('button', { onclick: () => {
+      downloadText(`macaudit-report-${reportStamp()}.json`, JSON.stringify(reportJSON(s, opts()), null, 1), 'application/json');
+      toast('JSON report downloaded.');
+    } }, 'Download JSON report'),
   );
 }
 
@@ -259,6 +281,7 @@ function renderSession(openId) {
     group('3 · Physical inspection', byArea(['Physical']), rowFor),
     group('4 · Apple Diagnostics', byArea(['Apple Diagnostics']), rowFor),
     group('5 · Ownership', byArea(['Ownership']), rowFor),
+    reportCard(s),
     h('section', { class: 'card danger' },
       h('button', { class: 'small', onclick: async () => {
         if (!confirm('Delete this inspection from this device? Exported backups are not affected.')) return;

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacAudit report MAC-20261203-QIBM</title><style>
+:root{--pass:#138a55;--warn:#a76a00;--fail:#c62828;--unk:#4f6478;--nt:#7a838c;--line:#dde1e6;--muted:#5d6670}
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#15191e;background:#fff;margin:0}
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{font-size:1rem;margin:18px 0 6px}.muted{color:var(--muted)}.small{font-size:.85rem}
+.verdict{border:2px solid;border-radius:12px;padding:12px 14px;margin:16px 0}.verdict .v{font-size:1.3rem;font-weight:800}
+.v-good-candidate{color:var(--pass)}.v-good-candidate-with-warnings{color:var(--warn)}.v-requires-further-inspection{color:var(--unk)}.v-do-not-purchase{color:var(--fail)}
+.verdict ul{color:#15191e;margin:8px 0 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;margin:6px 0}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.88rem}
+th{color:var(--muted);font-weight:600}td.r{white-space:nowrap}
+.chip{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.PASS{color:var(--pass)}.WARNING{color:var(--warn)}.FAIL{color:var(--fail)}.UNKNOWN{color:var(--unk)}.NOT_TESTED{color:var(--nt)}
+.crit{font-size:.7rem;color:var(--muted);border:1px dashed var(--line);padding:0 5px;border-radius:5px;margin-left:4px}
+.counts span{margin-right:12px}.practice{background:#fff3cd;border:1px solid #e0c36a;border-radius:8px;padding:8px 10px;margin:10px 0}
+pre{white-space:pre-wrap;word-break:break-word;background:#f6f7f9;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:.72rem}
+details{margin:6px 0}summary{cursor:pointer}
+@media (max-width:640px){table.f,table.f tbody,table.f tr,table.f td{display:block;width:100%}table.f tr:first-child{display:none}
+table.f tr{border-bottom:1px solid var(--line);padding:8px 0}table.f td{border:0;padding:2px 0}
+table.f td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-size:.8rem}}
+@media print{main{max-width:none;padding:0}details{display:block}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head>
+<body><main>
+<h1>MacAudit inspection report</h1>
+<div class="muted small">MAC-20261203-QIBM · Sample (synthetic data) · generated 2026-12-03 14:11:15 UTC</div>
+<div class="practice small"><strong>Practice run.</strong> Not an inspection of a Mac being bought.</div>
+
+<div class="verdict v-requires-further-inspection"><div class="v">REQUIRES FURTHER INSPECTION</div>
+<ul><li><span class="chip NOT_TESTED">NOT TESTED</span> Apple Diagnostics result</li><li><span class="chip NOT_TESTED">NOT TESTED</span> Erased and set up cleanly</li><li><span class="chip NOT_TESTED">NOT TESTED</span> Display</li></ul>
+<div class="small muted" style="margin-top:8px">Decided by rule 2: Any critical UNKNOWN or NOT TESTED → REQUIRES FURTHER INSPECTION</div></div>
+
+<h2>Executive summary</h2>
+<table><tr><th>Item</th><th>Value</th><th>Result</th></tr>
+<tr><td>Device model</td><td>MacBook Pro · MacBookPro18,3</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>Chip</td><td>Apple M1 Pro · 10-core CPU · 16-core GPU</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>Memory</td><td>32 GB</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>SSD</td><td>1.00 TB</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>Battery health</td><td>91%</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>Cycle count</td><td>212</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>MDM status</td><td>NOT ENROLLED</td><td class="r"><span class="chip PASS">PASS</span></td></tr>
+<tr><td>Apple Diagnostics</td><td>Not available</td><td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td></tr>
+<tr><td>Ownership (erase + setup)</td><td>Not available</td><td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td></tr>
+</table>
+<p class="counts small"><span class="PASS">PASS: 16</span><span class="WARNING">WARNING: 0</span><span class="FAIL">FAIL: 0</span><span class="UNKNOWN">UNKNOWN: 1</span><span class="NOT_TESTED">NOT TESTED: 17</span></p>
+
+<h2>Device</h2>
+<table>
+<tr><th>Expected</th><td>14&quot; MacBook Pro M1 Pro · 10-core CPU · 16-core GPU · 32 GB · 1 TB</td></tr>
+<tr><th>Model identifier</th><td>MacBookPro18,3</td></tr>
+<tr><th>Serial number</th><td>••••••34XY <span class="muted small">(redacted)</span></td></tr>
+<tr><th>macOS</th><td>15.5 (24F74) · arm64</td></tr>
+</table>
+
+<h2>Workflow</h2>
+<table><tr><th>automated tests</th><td>COMPLETED</td></tr><tr><th>physical inspection</th><td>PENDING</td></tr><tr><th>apple diagnostics</th><td>PENDING</td></tr><tr><th>ownership verification</th><td>PENDING</td></tr></table>
+
+<h2>Findings</h2>
+<h3>Specification</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Model identifier</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">MacBookPro18,3 (MacBook Pro (14-inch, 2021))</td>
+<td data-label="Expected">MacBookPro18,3</td>
+<td data-label="Meaning">Matches the expected configuration.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">hw.sp_hardware, hw.sp_displays, hw.sysctl</span></td>
+</tr>
+<tr>
+<td><strong>Chip</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">Apple M1 Pro</td>
+<td data-label="Expected">Apple M1 Pro</td>
+<td data-label="Meaning">Matches the expected configuration.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">hw.sp_hardware, hw.sp_displays, hw.sysctl</span></td>
+</tr>
+<tr>
+<td><strong>CPU cores</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">10</td>
+<td data-label="Expected">10</td>
+<td data-label="Meaning">Matches the expected configuration.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">hw.sp_hardware, hw.sp_displays, hw.sysctl</span></td>
+</tr>
+<tr>
+<td><strong>GPU cores</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">16</td>
+<td data-label="Expected">16</td>
+<td data-label="Meaning">Matches the expected configuration.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">hw.sp_hardware, hw.sp_displays, hw.sysctl</span></td>
+</tr>
+<tr>
+<td><strong>Unified memory</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">32 GB</td>
+<td data-label="Expected">32 GB</td>
+<td data-label="Meaning">Matches the expected configuration.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">hw.sp_hardware, hw.sp_displays, hw.sysctl</span></td>
+</tr>
+<tr>
+<td><strong>SSD capacity</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">1.001 TB (APPLE SSD AP1024R)</td>
+<td data-label="Expected">1 TB</td>
+<td data-label="Meaning">Internal SSD size matches the advertised capacity.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">storage.list_internal, storage.disk_info, storage.root_info, storage.sp_nvme, storage.verify_root</span></td>
+</tr>
+</table>
+<h3>Battery</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Battery health</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">91%</td>
+<td data-label="Expected">≥ 90% PASS · 80–89% WARNING · &lt; 80% FAIL</td>
+<td data-label="Meaning">Battery holds most of its original capacity.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">battery.sp_power, battery.ioreg, battery.pmset</span></td>
+</tr>
+<tr>
+<td><strong>Battery condition (macOS)</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">Normal</td>
+<td data-label="Expected">Normal / Good</td>
+<td data-label="Meaning">macOS reports no battery service warning.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">battery.sp_power, battery.ioreg, battery.pmset</span></td>
+</tr>
+<tr>
+<td><strong>Cycle count</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">212</td>
+<td data-label="Expected">&lt; 800 (rated 1000)</td>
+<td data-label="Meaning">Usage indicator only; health is judged from capacity, not cycles.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">battery.sp_power, battery.ioreg, battery.pmset</span></td>
+</tr>
+<tr>
+<td><strong>Gauge consistency</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">macOS 91% · raw 91% (5530/6075 mAh)</td>
+<td data-label="Expected">within 5 points</td>
+<td data-label="Meaning">Both capacity readings agree.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">battery.sp_power, battery.ioreg, battery.pmset</span></td>
+</tr>
+</table>
+<h3>Storage</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Internal SSD detected</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">internal=true, solid state=true, Apple Fabric</td>
+<td data-label="Expected">internal, solid state</td>
+<td data-label="Meaning">Identifies the built-in SSD.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">storage.list_internal, storage.disk_info, storage.root_info, storage.sp_nvme, storage.verify_root</span></td>
+</tr>
+<tr>
+<td><strong>Booted from internal disk</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">internal</td>
+<td data-label="Expected">internal</td>
+<td data-label="Meaning">macOS is running from the internal SSD.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">storage.list_internal, storage.disk_info, storage.root_info, storage.sp_nvme, storage.verify_root</span></td>
+</tr>
+<tr>
+<td><strong>SMART status</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">Verified</td>
+<td data-label="Expected">Verified</td>
+<td data-label="Meaning">A pass/fail flag only. macOS exposes no wear figures (percentage used, data written) without extra tools.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">storage.list_internal, storage.disk_info, storage.root_info, storage.sp_nvme, storage.verify_root</span></td>
+</tr>
+<tr>
+<td><strong>Filesystem verification</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected">volume appears to be OK</td>
+<td data-label="Meaning">Only runs in --full mode.<br><strong>Action:</strong> Run ./macaudit.sh --full --only storage.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">storage.list_internal, storage.disk_info, storage.root_info, storage.sp_nvme, storage.verify_root</span></td>
+</tr>
+</table>
+<h3>Management</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>MDM enrollment (current)</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">NOT ENROLLED</td>
+<td data-label="Expected">NOT ENROLLED</td>
+<td data-label="Meaning">Not enrolled right now. This does NOT guarantee it won&#39;t enrol automatically after erasure; the ownership checkpoint covers that.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">enrollment.status, enrollment.ade_record</span></td>
+</tr>
+</table>
+<h3>Thermal</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Thermal state</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">no warnings recorded</td>
+<td data-label="Expected">no thermal or performance warnings</td>
+<td data-label="Meaning">macOS reports no thermal limiting.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">thermal.pmset_therm</span></td>
+</tr>
+<tr>
+<td><strong>Temperature sensors</strong></td>
+<td class="r"><span class="chip UNKNOWN">UNKNOWN</span></td>
+<td data-label="Seen">NOT AVAILABLE</td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">macOS does not expose sensor temperatures through public command-line tools.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">thermal.pmset_therm</span></td>
+</tr>
+</table>
+<h3>Stability</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Kernel panics (30 days)</strong></td>
+<td class="r"><span class="chip PASS">PASS</span></td>
+<td data-label="Seen">0 panic report(s)</td>
+<td data-label="Expected">0 (WARNING at 1, FAIL at 3)</td>
+<td data-label="Meaning">No panic reports in the last 30 days.</td>
+<td class="small" data-label="Method">AUTOMATED<br>2026-12-05 10:02:10 UTC<br><span class="muted">logs.diagnosticreports, logs.retired</span></td>
+</tr>
+</table>
+<h3>Identity</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Serial on chassis matches macOS</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Compare the serial printed on the underside with the one macOS reports.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Apple coverage lookup</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Check that Apple recognises the serial and the model matches. Supporting evidence only: it does not prove ownership or Activation Lock status.</td>
+<td class="small" data-label="Method">EXTERNAL_LOOKUP</td>
+</tr>
+<tr>
+<td><strong>Parts &amp; Service history</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> System Settings → General → About → Parts &amp; Service (macOS Tahoe 26+, appears only if a repair was detected). No entry on Tahoe: PASS. Older macOS: leave NOT TESTED. &quot;Unknown&quot; part: WARNING. &quot;Unverified&quot; logic board: FAIL.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+</table>
+<h3>Physical</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Display</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Full-screen black, white, red, green, blue and grey: dead or stuck pixels, backlight bleed, uniformity, discolouration, flicker, image retention, coating damage, cracks.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Keyboard and backlight</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Every key registers once, nothing sticky or repeating, backlight works.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Trackpad</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Tracking, click across the whole surface, Force Touch, multi-touch gestures.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Touch ID</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Enrol a finger and unlock with it; power button responds.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Speakers, microphone, headphone jack</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Left and right speakers separately, no distortion at high volume; record a voice memo; headphones work.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Camera</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Open Photo Booth: image is clear, green light on.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Ports</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Charge through each Thunderbolt port and MagSafe; HDMI to a display if possible; SD card reader.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi and Bluetooth</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Joins Wi-Fi and loads pages; pairs a Bluetooth device.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Chassis, hinge and screws</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Dents, cracks, uneven gaps, loose or wobbly hinge, stripped or missing screws, signs of opening.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Signs of liquid damage</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Residue or corrosion around ports, keyboard and speaker grilles, sticky keys.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+<tr>
+<td><strong>Charger and cable</strong></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Genuine adapter of the right wattage; cable undamaged; charges the Mac.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+</table>
+<h3>Apple Diagnostics</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Apple Diagnostics result</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Shut down. Press and hold the power button until startup options appear, release, then press and hold Command-D. Record the reference code shown at the end.</td>
+<td class="small" data-label="Method">MANUAL_DIAGNOSTIC_ENTRY</td>
+</tr>
+</table>
+<h3>Ownership</h3>
+<table class="f"><tr><th>Check</th><th>Result</th><th>Seen</th><th>Expected</th><th>Meaning</th><th>Method</th></tr>
+<tr>
+<td><strong>Erased and set up cleanly</strong><span class="crit">critical</span></td>
+<td class="r"><span class="chip NOT_TESTED">NOT TESTED</span></td>
+<td data-label="Seen"><span class="muted">—</span></td>
+<td data-label="Expected"><span class="muted">—</span></td>
+<td data-label="Meaning">Not recorded yet.<br><strong>Action:</strong> Seller signs out of their Apple Account and turns off Find My, then erases the Mac (Erase All Content and Settings). Connect to the internet during setup. PASS only if setup finishes without asking for the previous owner&#39;s Apple Account and without a Remote Management screen.</td>
+<td class="small" data-label="Method">MANUAL</td>
+</tr>
+</table>
+
+<h2>Collector runs</h2>
+<table><tr><th>Collected</th><th>Mode</th><th>Modules</th><th>Identity check</th></tr>
+<tr><td>2026-12-05 10:00:00 UTC</td><td>quick · v0.1.0</td><td>environment, hardware, battery, storage, memory, enrollment, thermal, logs</td><td>new</td></tr>
+</table>
+
+<h2>Assessment rules</h2>
+<ol class="small"><li>Any critical FAIL → DO NOT PURCHASE</li><li>Any critical UNKNOWN or NOT TESTED → REQUIRES FURTHER INSPECTION</li><li>Any other FAIL → REQUIRES FURTHER INSPECTION</li><li>Any WARNING, UNKNOWN or NOT TESTED left → GOOD CANDIDATE WITH WARNINGS</li><li>Otherwise → GOOD CANDIDATE</li></ol>
+
+<h2>Limitations</h2>
+<ul class="small"><li>This is a screening report. Software checks cannot guarantee future hardware reliability.</li><li>A serial number is an identifier, not proof of authenticity, ownership or an original logic board.</li><li>A clean MDM result before erasure does not guarantee the Mac won&#39;t enrol automatically after erasure; only the post-erase setup check covers that.</li><li>Activation Lock is never cleared by local inspection; only a clean setup after the seller signs out and erases proves it.</li><li>Filesystem verification proves filesystem consistency, not SSD hardware health. macOS exposes no SSD wear figures without extra tools.</li><li>Temperature sensors are not available through public macOS tools.</li><li>Apple Diagnostics code ADP000 means Apple Diagnostics found no issues, not that the hardware is fault-free.</li><li>Manual results reflect the operator&#39;s observations at the time of inspection.</li></ul>
+
+
+</main></body></html>

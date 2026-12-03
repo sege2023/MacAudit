@@ -22,6 +22,17 @@ It is a screening tool. It cannot guarantee future hardware reliability.
     ./macaudit.sh            # quick run, then serves results on :8080
     ./macaudit.sh --full     # adds filesystem verification (slow)
     ./macaudit.sh --only battery,storage --no-serve --keep ~/Desktop
+    ./macaudit.sh --tests    # display, keyboard, trackpad and speaker tests in Safari
+
+The same test pages are also hosted with the controller at `/tests/`.
+
+## Reports
+
+The controller builds the report from the saved inspection only, so it still
+works after the Mac is erased. HTML (static, no scripts, mobile-friendly; use
+Print → Save as PDF for a PDF) and JSON. Serial number, hardware UUID and raw
+command output are left out unless you tick them. See `docs/sample-report.html`
+(synthetic data).
 
 See `docs/collector.md` for design, transfer and safety details.
 
@@ -35,5 +46,5 @@ See `docs/collector.md` for design, transfer and safety details.
 - [x] Collector: evidence capture, timeouts, bundling, serving
 - [x] Controller: import, parsers, rules engine, sessions, manual checks, backups
 - [ ] Fixtures captured from real Macs
-- [ ] HTML report export
-- [ ] Display, keyboard and speaker test pages for the Mac
+- [x] HTML and JSON report export
+- [x] Display, keyboard, trackpad and speaker test pages for the Mac

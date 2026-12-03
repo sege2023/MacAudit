@@ -49,6 +49,20 @@ directly: an HTTPS page can't fetch from a plain-HTTP local address.
 Nothing is installed. The script's own temp folder is deleted on exit;
 afterwards `rm -rf /tmp/ma.tgz /tmp/macaudit-*` removes the download.
 
+## Hardware test pages
+
+`./macaudit.sh --tests` opens `testpages/index.html` in Safari. One static
+file, no network, nothing saved:
+
+- Display: full-screen black, white, red, green, blue, greys and a gradient.
+- Keyboard: MacBook Pro 14" layout; keys light up when they register, and a
+  second press within 40 ms of a release is flagged as possible chattering.
+- Trackpad: tracking, click, right click, two-finger scroll, pinch and Force
+  Click (pressure meter; Safari only).
+- Audio: left/right/both tones, a 80 Hz–12 kHz sweep for rattles, mic level.
+
+The operator records the outcome in the controller's Physical section.
+
 ## Privacy
 
 `SPSoftwareDataType` (user name, computer name) is never collected. Panic

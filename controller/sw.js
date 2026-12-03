@@ -1,8 +1,8 @@
 // Offline cache for the app shell. Bump VERSION on every release.
-const VERSION = 'macaudit-v1';
+const VERSION = 'macaudit-v2';
 const SHELL = [
   './', './index.html', './styles.css', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-512.png',
-  './src/ui/app.js', './src/session/model.js', './src/session/store.js', './src/session/files.js',
+  './src/ui/app.js', './src/session/model.js', './src/session/store.js', './src/session/files.js', './src/report/report.js',
   './src/parsers/index.js', './src/parsers/plist.js',
   './src/rules/config.js', './src/rules/checks.js', './src/rules/manual.js', './src/rules/assess.js',
 ];

@@ -4,6 +4,7 @@
 #
 # Usage: ./macaudit.sh [--quick | --full] [--only MODULE[,MODULE...]]
 #                      [--with-sudo] [--port N] [--no-serve] [--keep DIR]
+#        ./macaudit.sh --tests     open the display/keyboard/trackpad/audio tests
 #
 # Safety: read-only, installs nothing, changes no settings, writes only to
 # a private temp folder that is deleted on exit (unless --keep is given).
@@ -20,11 +21,12 @@ export WITH_SUDO
 PORT=8080
 SERVE=1
 SERVE_ONLY=0
+OPEN_TESTS=0
 KEEP_DIR=""
 ALL_MODULES="environment hardware battery storage memory enrollment thermal logs"
 
 usage() {
-  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
   cat <<'EOF'
 
 Modules: environment hardware battery storage memory enrollment thermal logs
@@ -35,6 +37,7 @@ Modules: environment hardware battery storage memory enrollment thermal logs
   --no-serve     bundle only, don't start the download server
   --serve-only   re-serve the most recent bundle from --keep DIR
   --keep DIR     also copy the results file into DIR (otherwise nothing remains)
+  --tests        open the hardware test pages in Safari (no collection)
 EOF
 }
 
@@ -49,6 +52,7 @@ while [ $# -gt 0 ]; do
     --port) shift; PORT=${1:-8080} ;;
     --no-serve) SERVE=0 ;;
     --serve-only) SERVE_ONLY=1 ;;
+    --tests) OPEN_TESTS=1 ;;
     --keep) shift; KEEP_DIR=${1:-} ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown option: %s\n\n' "$1" >&2; usage; exit 2 ;;
@@ -64,6 +68,15 @@ done
 if [ "$(uname -s)" != Darwin ]; then
   warn "This collector only runs on macOS."
   exit 1
+fi
+
+if [ "$OPEN_TESTS" = 1 ]; then
+  page="$HERE/testpages/index.html"
+  [ -f "$page" ] || { warn "test pages not found at $page"; exit 1; }
+  # Safari is on every Mac and supports Force Click and pinch events.
+  open -a Safari "$page" 2>/dev/null || open "$page"
+  log "opened hardware tests; record results in the controller's Physical section"
+  exit 0
 fi
 
 if [ "$SERVE_ONLY" = 1 ]; then

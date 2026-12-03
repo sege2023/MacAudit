@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacAudit hardware tests</title>
+<!-- Self-contained: no network requests, nothing stored, nothing sent. -->
+<style>
+  :root { --bg:#111418; --card:#1a1e24; --line:#2a3038; --text:#e8eaed; --muted:#9aa3ad; --ok:#3ecf8e; --warn:#f5b74e; --bad:#ff6b6b; --accent:#5aa9ff; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:1.15rem; margin:0 12px 0 0; }
+  nav button { margin:0 6px 0 0; }
+  main { max-width:1100px; margin:0 auto; padding:16px 20px 60px; }
+  button { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:9px; padding:8px 14px; cursor:pointer; }
+  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .muted { color:var(--muted); } .small { font-size:.85rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:12px 0; }
+  .hidden { display:none !important; }
+  ul.tips { margin:6px 0; padding-left:18px; } ul.tips li { margin:3px 0; }
+  /* display test */
+  #screen { position:fixed; inset:0; z-index:50; cursor:none; display:flex; align-items:flex-end; justify-content:center; }
+  #screen .hint { font-size:12px; padding:6px 10px; margin:12px; border-radius:6px; background:rgba(0,0,0,.45); color:#fff; transition:opacity .4s; }
+  /* keyboard */
+  .kb { display:flex; flex-direction:column; gap:6px; user-select:none; }
+  .kr { display:flex; gap:6px; }
+  .k { height:46px; flex:1 0 0; min-width:0; border:1px solid var(--line); border-radius:7px; background:#22272e; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted); position:relative; }
+  .k.half { height:22px; } .k.fn { height:30px; }
+  .k.done { background:rgba(62,207,142,.18); border-color:var(--ok); color:var(--text); }
+  .k.down { background:var(--ok); color:#111; }
+  .k.chatter { border-color:var(--bad); box-shadow:0 0 0 2px var(--bad) inset; }
+  .k .n { position:absolute; top:2px; right:4px; font-size:9px; color:var(--muted); }
+  .arrows { display:flex; flex-direction:column; gap:2px; flex:3 0 0; }
+  .arrows .kr { gap:2px; }
+  /* trackpad */
+  #pad { height:320px; border:1px dashed var(--line); border-radius:12px; position:relative; overflow:hidden; touch-action:none; }
+  #pad canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .checks span { border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.85rem; color:var(--muted); }
+  .checks span.ok { border-color:var(--ok); color:var(--ok); }
+  .meter { height:12px; background:#22272e; border-radius:6px; overflow:hidden; } .meter i { display:block; height:100%; width:0; background:var(--accent); transition:width .05s; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  input[type=range] { width:220px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MacAudit hardware tests</h1>
+  <nav>
+    <button data-tab="display" class="on">Display</button>
+    <button data-tab="keyboard">Keyboard</button>
+    <button data-tab="trackpad">Trackpad</button>
+    <button data-tab="audio">Speakers &amp; mic</button>
+  </nav>
+</header>
+<main>
+
+<section id="tab-display">
+  <div class="card">
+    <p><strong>Full-screen colour test.</strong> Turn brightness to maximum. Each colour fills the whole screen; look closely at every area.</p>
+    <ul class="tips small">
+      <li><b>Black:</b> stuck bright pixels, backlight bleed or bright blotches at the edges, mini-LED blooming.</li>
+      <li><b>White:</b> dead (dark) pixels, dust under the glass, yellow or pink tint, uneven brightness.</li>
+      <li><b>Red / Green / Blue:</b> stuck sub-pixels (a dot that is a different colour).</li>
+      <li><b>Grey and gradient:</b> uniformity, banding, smudged or worn coating (view at an angle).</li>
+      <li>Also look for flicker, lines, and image retention after showing white for a while.</li>
+    </ul>
+    <p class="small muted">Click, Space or → for the next colour, ← to go back, Esc to finish. The notch area is part of the panel too: check its edges on white.</p>
+    <button class="primary" id="start-display">Start full-screen test</button>
+  </div>
+</section>
+
+<section id="tab-keyboard" class="hidden">
+  <div class="card">
+    <p><strong>Press every key once.</strong> Keys turn green when they register. A red outline means the key fired twice from one press (possible chattering).</p>
+    <p class="small muted">Not testable here: fn/globe and Touch ID. Function keys may control brightness and volume instead of sending F1–F12; hold fn to send them. Avoid ⌘Q and ⌘W, which close Safari. Check the keyboard backlight by eye.</p>
+    <p><span id="kb-count">0</span> / <span id="kb-total">0</span> keys registered · <span id="kb-chatter">0</span> flagged
+      <button id="kb-reset" class="small">Reset</button></p>
+    <div class="kb" id="kb"></div>
+  </div>
+</section>
+
+<section id="tab-trackpad" class="hidden">
+  <div class="card">
+    <p><strong>Use the trackpad inside the box.</strong> Move across all of it, click, right-click (two-finger click), scroll with two fingers, pinch, and press firmly for a Force Click.</p>
+    <div class="checks" id="tp-checks">
+      <span data-c="move">Tracking</span><span data-c="click">Click</span><span data-c="right">Right click</span>
+      <span data-c="scroll">Two-finger scroll</span><span data-c="pinch">Pinch</span><span data-c="force">Force Click</span>
+    </div>
+    <div class="row small"><span>Pressure</span><div class="meter" style="flex:1"><i id="force-bar"></i></div><span id="force-val" class="muted">—</span></div>
+    <div id="pad"><canvas id="pad-canvas"></canvas></div>
+    <p class="small muted">Also click physically near each corner and edge of the trackpad: every spot should click with the same feel. Pinch and Force Click are reported by Safari only.</p>
+  </div>
+</section>
+
+<section id="tab-audio" class="hidden">
+  <div class="card">
+    <p><strong>Speakers.</strong> Start at a low volume. Each speaker should sound clean, with no buzz or rattle during the sweep.</p>
+    <div class="row">
+      <button data-tone="-1">Left only</button><button data-tone="1">Right only</button><button data-tone="0">Both</button>
+      <button id="sweep">Frequency sweep</button><button id="stop">Stop</button>
+      <label class="small">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="0.3"></label>
+    </div>
+    <p class="small muted">Repeat with headphones in the 3.5 mm jack: left and right should swap correctly and the speakers should mute.</p>
+  </div>
+  <div class="card">
+    <p><strong>Microphone.</strong> Speak and watch the level move.</p>
+    <div class="row"><button id="mic">Start microphone</button><div class="meter" style="flex:1"><i id="mic-bar"></i></div></div>
+    <p id="mic-msg" class="small muted"></p>
+    <p class="small muted">If the browser blocks the microphone here, record a short clip in Voice Memos and play it back instead. Check the camera in Photo Booth.</p>
+  </div>
+</section>
+
+</main>
+<div id="screen" class="hidden"><div class="hint"></div></div>
+
+<script>
+'use strict';
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main > section').forEach((s) => s.classList.toggle('hidden', s.id !== 'tab-' + b.dataset.tab));
+  kbActive = b.dataset.tab === 'keyboard';
+}));
+
+// ---------- display ----------
+const COLOURS = [
+  ['Black', '#000'], ['White', '#fff'], ['Red', '#f00'], ['Green', '#0f0'], ['Blue', '#00f'],
+  ['Grey 50%', '#808080'], ['Dark grey 20%', '#333'], ['Gradient', 'linear-gradient(90deg,#000,#fff)'],
+];
+const screen = document.getElementById('screen');
+const hint = screen.querySelector('.hint');
+let ci = -1, hintTimer;
+function showColour(i) {
+  ci = (i + COLOURS.length) % COLOURS.length;
+  screen.style.background = COLOURS[ci][1];
+  hint.textContent = `${COLOURS[ci][0]} · ${ci + 1}/${COLOURS.length} · click or → next, Esc to finish`;
+  hint.style.opacity = 1;
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { hint.style.opacity = 0; }, 1500);
+}
+function endDisplay() {
+  screen.classList.add('hidden');
+  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+}
+document.getElementById('start-display').addEventListener('click', () => {
+  screen.classList.remove('hidden');
+  const req = screen.requestFullscreen || screen.webkitRequestFullscreen;
+  if (req) try { req.call(screen); } catch (e) { /* stays as a full-window overlay */ }
+  showColour(0);
+});
+screen.addEventListener('click', () => showColour(ci + 1));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) screen.classList.add('hidden'); });
+document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) screen.classList.add('hidden'); });
+
+// ---------- keyboard ----------
+// [code, label, width]; widths are relative. MacBook Pro 14" ANSI layout.
+const ROWS = [
+  [['Escape', 'esc', 1.5], ['F1', 'F1'], ['F2', 'F2'], ['F3', 'F3'], ['F4', 'F4'], ['F5', 'F5'], ['F6', 'F6'], ['F7', 'F7'], ['F8', 'F8'], ['F9', 'F9'], ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12'], ['_touchid', 'Touch ID']],
+  [['Backquote', '`'], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', 'delete', 1.5]],
+  [['Tab', 'tab', 1.5], ['KeyQ', 'Q'], ['KeyW', 'W'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'], ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\']],
+  [['CapsLock', 'caps', 1.8], ['KeyA', 'A'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'], ['KeyJ', 'J'], ['KeyK', 'K'], ['KeyL', 'L'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'return', 1.8]],
+  [['ShiftLeft', 'shift', 2.3], ['KeyZ', 'Z'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', 'M'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'shift', 2.3]],
+  [['_fn', 'fn'], ['ControlLeft', 'control'], ['AltLeft', 'option'], ['MetaLeft', 'command', 1.3], ['Space', '', 5], ['MetaRight', 'command', 1.3], ['AltRight', 'option'], ['_arrows']],
+];
+const kb = document.getElementById('kb');
+const keys = {};
+let kbActive = false;
+function keyEl(code, label, w = 1, extra = '') {
+  const el = document.createElement('div');
+  el.className = 'k ' + extra;
+  el.style.flexGrow = w;
+  el.textContent = label;
+  if (code.startsWith('_')) { el.style.opacity = .35; el.title = 'Not testable in a browser'; }
+  else { const n = document.createElement('span'); n.className = 'n'; el.append(n); keys[code] = { el, n, count: 0, lastUp: 0, chatter: false }; }
+  return el;
+}
+ROWS.forEach((row, ri) => {
+  const r = document.createElement('div');
+  r.className = 'kr';
+  row.forEach(([code, label, w]) => {
+    if (code === '_arrows') {
+      const a = document.createElement('div'); a.className = 'arrows';
+      const top = document.createElement('div'); top.className = 'kr';
+      top.append(keyEl('_sp1', '', 1, 'half'), keyEl('ArrowUp', '▲', 1, 'half'), keyEl('_sp2', '', 1, 'half'));
+      top.querySelectorAll('.k').forEach((k) => { if (!k.textContent.trim()) { k.style.visibility = 'hidden'; } });
+      const bot = document.createElement('div'); bot.className = 'kr';
+      bot.append(keyEl('ArrowLeft', '◀', 1, 'half'), keyEl('ArrowDown', '▼', 1, 'half'), keyEl('ArrowRight', '▶', 1, 'half'));
+      a.append(top, bot); r.append(a);
+    } else r.append(keyEl(code, label, w, ri === 0 ? 'fn' : ''));
+  });
+  kb.append(r);
+});
+const total = Object.keys(keys).length;
+document.getElementById('kb-total').textContent = total;
+function kbUpdate() {
+  document.getElementById('kb-count').textContent = Object.values(keys).filter((k) => k.count > 0).length;
+  document.getElementById('kb-chatter').textContent = Object.values(keys).filter((k) => k.chatter).length;
+}
+document.addEventListener('keydown', (e) => {
+  if (!screen.classList.contains('hidden')) {
+    if (e.key === 'Escape') endDisplay();
+    else if (['ArrowRight', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); showColour(ci + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); showColour(ci - 1); }
+    return;
+  }
+  if (!kbActive) return;
+  e.preventDefault();
+  const k = keys[e.code];
+  if (!k || e.repeat) return;
+  // A new press within 40 ms of the previous release is almost always a bounce.
+  if (k.lastUp && performance.now() - k.lastUp < 40) { k.chatter = true; k.el.classList.add('chatter'); }
+  k.count++; k.n.textContent = k.count;
+  k.el.classList.add('down', 'done');
+  if (e.code === 'CapsLock') setTimeout(() => k.el.classList.remove('down'), 150);
+  kbUpdate();
+});
+document.addEventListener('keyup', (e) => {
+  if (!kbActive) return;
+  const k = keys[e.code];
+  if (!k) return;
+  k.lastUp = performance.now();
+  k.el.classList.remove('down');
+  // macOS sends no keyup for other keys while ⌘ is held; clear them all.
+  if (e.key === 'Meta') Object.values(keys).forEach((x) => x.el.classList.remove('down'));
+});
+window.addEventListener('blur', () => Object.values(keys).forEach((x) => x.el.classList.remove('down')));
+document.getElementById('kb-reset').addEventListener('click', () => {
+  Object.values(keys).forEach((k) => { k.count = 0; k.chatter = false; k.lastUp = 0; k.n.textContent = ''; k.el.classList.remove('done', 'down', 'chatter'); });
+  kbUpdate();
+});
+
+// ---------- trackpad ----------
+const pad = document.getElementById('pad');
+const cv = document.getElementById('pad-canvas');
+const ctx = cv.getContext('2d');
+function sizeCanvas() { const r = pad.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; }
+sizeCanvas(); window.addEventListener('resize', sizeCanvas);
+const tick = (c) => { const s = document.querySelector(`#tp-checks [data-c="${c}"]`); if (s) s.classList.add('ok'); };
+let last = null;
+pad.addEventListener('mousemove', (e) => {
+  const r = pad.getBoundingClientRect();
+  const x = (e.clientX - r.left) * devicePixelRatio, y = (e.clientY - r.top) * devicePixelRatio;
+  ctx.strokeStyle = 'rgba(90,169,255,.7)'; ctx.lineWidth = 2 * devicePixelRatio; ctx.lineCap = 'round';
+  if (last) { ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(x, y); ctx.stroke(); }
+  last = [x, y]; tick('move');
+});
+pad.addEventListener('mouseleave', () => { last = null; });
+pad.addEventListener('mousedown', (e) => {
+  const r = pad.getBoundingClientRect();
+  ctx.fillStyle = e.button === 2 ? '#f5b74e' : '#3ecf8e';
+  ctx.beginPath(); ctx.arc((e.clientX - r.left) * devicePixelRatio, (e.clientY - r.top) * devicePixelRatio, 7 * devicePixelRatio, 0, 7); ctx.fill();
+  tick(e.button === 2 || e.ctrlKey ? 'right' : 'click');
+});
+pad.addEventListener('contextmenu', (e) => { e.preventDefault(); tick('right'); });
+pad.addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey) tick('pinch'); else tick('scroll'); }, { passive: false });
+pad.addEventListener('gesturechange', (e) => { e.preventDefault(); if (Math.abs(e.scale - 1) > 0.05) tick('pinch'); });
+pad.addEventListener('gesturestart', (e) => e.preventDefault());
+pad.addEventListener('webkitmouseforcechanged', (e) => {
+  const f = e.webkitForce || 0; // 1 = normal click, 2 = Force Click threshold
+  document.getElementById('force-bar').style.width = Math.min(100, (f / 3) * 100) + '%';
+  document.getElementById('force-val').textContent = f.toFixed(2);
+  if (f >= 2) tick('force');
+});
+pad.addEventListener('webkitmouseforcedown', () => tick('force'));
+pad.addEventListener('mouseup', () => { document.getElementById('force-bar').style.width = '0'; });
+
+// ---------- audio ----------
+let ac, osc, gain, pan, sweepTimer;
+const vol = document.getElementById('vol');
+function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+function stop() { clearTimeout(sweepTimer); if (osc) { try { osc.stop(); } catch (e) {} osc.disconnect(); osc = null; } }
+function play(p, freq = 440) {
+  stop();
+  const a = audio();
+  osc = a.createOscillator(); gain = a.createGain(); pan = a.createStereoPanner ? a.createStereoPanner() : null;
+  osc.frequency.value = freq; gain.gain.value = Number(vol.value);
+  if (pan) { pan.pan.value = p; osc.connect(gain).connect(pan).connect(a.destination); } else osc.connect(gain).connect(a.destination);
+  osc.start();
+}
+document.querySelectorAll('[data-tone]').forEach((b) => b.addEventListener('click', () => play(Number(b.dataset.tone))));
+document.getElementById('sweep').addEventListener('click', () => {
+  play(0, 80);
+  const a = audio();
+  osc.frequency.setValueAtTime(80, a.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(12000, a.currentTime + 12);
+  sweepTimer = setTimeout(stop, 12500);
+});
+document.getElementById('stop').addEventListener('click', stop);
+vol.addEventListener('input', () => { if (gain) gain.gain.value = Number(vol.value); });
+
+document.getElementById('mic').addEventListener('click', async () => {
+  const msg = document.getElementById('mic-msg');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const a = audio(); const src = a.createMediaStreamSource(stream); const an = a.createAnalyser();
+    an.fftSize = 1024; src.connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    msg.textContent = 'Listening. Speak normally; the bar should move with your voice.';
+    (function loop() {
+      an.getByteTimeDomainData(buf);
+      let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+      document.getElementById('mic-bar').style.width = Math.min(100, (peak / 128) * 160) + '%';
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {
+    msg.textContent = 'Microphone not available here (' + (e && e.name ? e.name : 'blocked') + '). Use Voice Memos instead.';
+  }
+});
+</script>
+</body>
+</html>

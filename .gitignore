@@ -1,0 +1,6 @@
+reports/
+*.macaudit.json
+macaudit-collect-*.json
+macaudit-session-*.json
+.DS_Store
+node_modules/

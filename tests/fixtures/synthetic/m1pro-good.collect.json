@@ -1,0 +1,235 @@
+{
+ "schema": "macaudit.collector/1",
+ "collector_version": "0.1.0",
+ "mode": "quick",
+ "modules": [
+  "environment",
+  "hardware",
+  "battery",
+  "storage",
+  "memory",
+  "enrollment",
+  "thermal",
+  "logs"
+ ],
+ "collected_at": "2026-12-05T10:00:00Z",
+ "finished_at": "2026-12-05T10:02:10Z",
+ "captures": {
+  "env.sw_vers": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.5\nBuildVersion:\t\t24F74\n",
+   "stderr": ""
+  },
+  "env.uname": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "arm64\n",
+   "stderr": ""
+  },
+  "env.bash_version": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "3.2.57(1)-release\n",
+   "stderr": ""
+  },
+  "env.xcode_select": {
+   "command": "(synthetic)",
+   "status": "nonzero_exit",
+   "exit_code": 2,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "",
+   "stderr": "xcode-select: error: unable to get active developer directory"
+  },
+  "env.tools": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "system_profiler=present\ndiskutil=present\nprofiles=present\n",
+   "stderr": ""
+  },
+  "hw.sp_hardware": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "{\"SPHardwareDataType\":[{\"_name\":\"hardware_overview\",\"activation_lock_status\":\"activation_lock_disabled\",\"boot_rom_version\":\"11881.41.5\",\"chip_type\":\"Apple M1 Pro\",\"machine_model\":\"MacBookPro18,3\",\"machine_name\":\"MacBook Pro\",\"model_number\":\"Z15H0016ZLL/A\",\"number_processors\":\"proc 10:8:2\",\"physical_memory\":\"32 GB\",\"platform_UUID\":\"AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE\",\"serial_number\":\"FAKE1234XY\"}]}",
+   "stderr": ""
+  },
+  "hw.sp_displays": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "{\"SPDisplaysDataType\":[{\"_name\":\"Apple M1 Pro\",\"sppci_cores\":\"16\",\"sppci_model\":\"Apple M1 Pro\",\"spdisplays_ndrvs\":[{\"_name\":\"Color LCD\",\"spdisplays_connection_type\":\"spdisplays_internal\",\"spdisplays_display_type\":\"spdisplays_built-in-liquid-retina-xdr\"}]}]}",
+   "stderr": ""
+  },
+  "hw.sysctl": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "hw.memsize: 34359738368\nhw.model: MacBookPro18,3\nhw.ncpu: 10\n",
+   "stderr": ""
+  },
+  "battery.sp_power": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "{\"SPPowerDataType\":[{\"_name\":\"spbattery_information\",\"sppower_battery_charge_info\":{\"sppower_battery_at_warn_level\":\"FALSE\",\"sppower_battery_fully_charged\":\"FALSE\",\"sppower_battery_is_charging\":\"TRUE\",\"sppower_battery_state_of_charge\":78},\"sppower_battery_health_info\":{\"sppower_battery_cycle_count\":212,\"sppower_battery_health\":\"Normal\",\"sppower_battery_health_maximum_capacity\":\"91%\"}},{\"_name\":\"sppower_ac_charger_information\",\"sppower_battery_charger_connected\":\"TRUE\",\"sppower_ac_charger_watts\":\"96\"}]}",
+   "stderr": ""
+  },
+  "battery.ioreg": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<dict>\n\t\t<key>AppleRawMaxCapacity</key>\n\t\t<integer>5530</integer>\n\t\t<key>CycleCount</key>\n\t\t<integer>212</integer>\n\t\t<key>DesignCapacity</key>\n\t\t<integer>6075</integer>\n\t\t<key>DesignCycleCount9C</key>\n\t\t<integer>1000</integer>\n\t\t<key>NominalChargeCapacity</key>\n\t\t<integer>5570</integer>\n\t\t<key>ExternalConnected</key>\n\t\t<true/>\n\t\t<key>BatteryData</key>\n\t\t<dict><key>Serial</key><string>F5D&amp;XYZ</string></dict>\n\t</dict>\n</array>\n</plist>",
+   "stderr": ""
+  },
+  "battery.pmset": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "Now drawing from 'AC Power'\n",
+   "stderr": ""
+  },
+  "storage.list_internal": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict><key>AllDisks</key><array><string>disk0</string><string>disk0s1</string></array>\n<key>WholeDisks</key><array><string>disk0</string></array></dict></plist>",
+   "stderr": ""
+  },
+  "storage.internal_disk": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "disk0\n",
+   "stderr": ""
+  },
+  "storage.disk_info": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict>\n<key>DeviceIdentifier</key><string>disk0</string>\n<key>MediaName</key><string>APPLE SSD AP1024R</string>\n<key>TotalSize</key><integer>1000555581440</integer>\n<key>Size</key><integer>1000555581440</integer>\n<key>Internal</key><true/>\n<key>SolidState</key><true/>\n<key>BusProtocol</key><string>Apple Fabric</string>\n<key>SMARTStatus</key><string>Verified</string>\n</dict></plist>",
+   "stderr": ""
+  },
+  "storage.root_info": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict>\n<key>DeviceIdentifier</key><string>disk3s1s1</string>\n<key>Internal</key><true/>\n<key>FilesystemType</key><string>apfs</string>\n<key>APFSContainerFree</key><integer>712000000000</integer>\n</dict></plist>",
+   "stderr": ""
+  },
+  "storage.sp_nvme": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "{\"SPNVMeDataType\":[{\"_name\":\"Apple SSD Controller\",\"_items\":[{\"_name\":\"APPLE SSD AP1024R\",\"smart_status\":\"Verified\"}]}]}",
+   "stderr": ""
+  },
+  "storage.df_root": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "Filesystem 1024-blocks Used Available Capacity\n",
+   "stderr": ""
+  },
+  "memory.memsize": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "hw.memsize: 34359738368\n",
+   "stderr": ""
+  },
+  "memory.swap": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+   "stderr": ""
+  },
+  "memory.vm_stat": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\n",
+   "stderr": ""
+  },
+  "memory.pressure": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 71%\n",
+   "stderr": ""
+  },
+  "enrollment.status": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "Enrolled via DEP: No\nMDM enrollment: No\n",
+   "stderr": ""
+  },
+  "thermal.pmset_therm": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+   "stderr": ""
+  },
+  "logs.diagnosticreports": {
+   "command": "(synthetic)",
+   "status": "ok",
+   "exit_code": 0,
+   "started_at": "2026-12-05T10:00:00Z",
+   "duration_s": 1,
+   "stdout": "",
+   "stderr": ""
+  }
+ }
+}

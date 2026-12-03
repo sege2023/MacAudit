@@ -11,9 +11,10 @@ It is a screening tool. It cannot guarantee future hardware reliability.
 - **collector/**: runs on the Mac being inspected. Bash 3.2 plus built-in
   macOS tools only. Read-only, installs nothing, leaves nothing behind.
   Produces one JSON evidence file and serves it over the local network.
-- **controller/** (planned): static web app on GitHub Pages for any phone or
-  laptop. Imports evidence, runs the rules, holds the manual checklists,
-  Apple Diagnostics entry, ownership checkpoint and the final report.
+- **controller/**: static web app on GitHub Pages for any phone or laptop.
+  Imports evidence, runs the rules, holds the manual checklists, Apple
+  Diagnostics entry and ownership checkpoint, and keeps sessions with JSON
+  backups. See `docs/controller.md`.
 
 ## Quick start (on the Mac being inspected)
 
@@ -24,8 +25,15 @@ It is a screening tool. It cannot guarantee future hardware reliability.
 
 See `docs/collector.md` for design, transfer and safety details.
 
+## Development
+
+    npm test          # parsers, rules, sessions (Node 22, no dependencies)
+    npm run lint:sh   # shellcheck the collector
+
 ## Status
 
 - [x] Collector: evidence capture, timeouts, bundling, serving
+- [x] Controller: import, parsers, rules engine, sessions, manual checks, backups
 - [ ] Fixtures captured from real Macs
-- [ ] Controller: import, parsers, rules engine, sessions, checklists, report
+- [ ] HTML report export
+- [ ] Display, keyboard and speaker test pages for the Mac

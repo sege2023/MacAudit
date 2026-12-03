@@ -1,0 +1,11 @@
+{
+  "name": "macaudit",
+  "private": true,
+  "type": "module",
+  "description": "Used-MacBook inspection toolkit. No runtime dependencies; package.json exists only for tests.",
+  "scripts": {
+    "test": "node --test tests/controller/*.test.js",
+    "fixtures": "node tests/fixtures/synthetic/make.mjs",
+    "lint:sh": "shellcheck -x -s bash collector/macaudit.sh collector/lib/*.sh collector/modules/*.sh"
+  }
+}

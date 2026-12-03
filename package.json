@@ -6,6 +6,6 @@
   "scripts": {
     "test": "node --test tests/controller/*.test.js",
     "fixtures": "node tests/fixtures/synthetic/make.mjs",
-    "lint:sh": "shellcheck -x -s bash collector/macaudit.sh collector/lib/*.sh collector/modules/*.sh"
+    "lint:sh": "shellcheck -x -P SCRIPTDIR -s bash collector/macaudit.sh collector/lib/*.sh collector/modules/*.sh"
   }
 }
